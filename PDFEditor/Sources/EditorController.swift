@@ -93,10 +93,10 @@ final class EditorController: ObservableObject {
         observers.forEach { center.removeObserver($0) }
         observers = [
             center.addObserver(forName: .PDFViewPageChanged, object: view, queue: .main) { [weak self] _ in
-                Task { @MainActor in self?.syncCurrentPage() }
+                MainActor.assumeIsolated { self?.syncCurrentPage() }
             },
             center.addObserver(forName: .PDFViewSelectionChanged, object: view, queue: .main) { [weak self] _ in
-                Task { @MainActor in self?.syncSelection() }
+                MainActor.assumeIsolated { self?.syncSelection() }
             }
         ]
         return view

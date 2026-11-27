@@ -32,6 +32,7 @@ targets:
         CFBundleDisplayName: PDF Editor
         LSApplicationCategoryType: public.app-category.productivity
         LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
         UISupportsDocumentBrowser: true
         UILaunchScreen: {}
         UIApplicationSceneManifest:

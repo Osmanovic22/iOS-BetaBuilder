@@ -66,7 +66,7 @@ final class EditorController: ObservableObject {
 
     nonisolated(unsafe) private var observers: [NSObjectProtocol] = []
 
-    nonisolated init(document: PDFFile) {
+    init(document: PDFFile) {
         self.document = document
         self.isLocked = document.pdf.isLocked
     }
@@ -324,7 +324,7 @@ final class EditorController: ObservableObject {
     private func fittedBounds(for annotation: PDFAnnotation, text: String) -> CGRect {
         let font = annotation.font ?? PlatformFont.systemFont(ofSize: 14)
         let size = (text as NSString).boundingRect(
-            with: CGSize(width: 320, height: .greatestFiniteMagnitude),
+            with: CGSize(width: 320, height: CGFloat.greatestFiniteMagnitude),
             options: .usesLineFragmentOrigin,
             attributes: [.font: font],
             context: nil).size
